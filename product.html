@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Product Details - GlobalDeals</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header>
+        <nav class="navbar">
+
+            <div class="logo">
+                GlobalDeals
+            </div>
+
+            <ul class="nav-links">
+
+                <li>
+                    <a href="index.html">Home</a>
+                </li>
+
+                <li>
+                    <a href="index.html#categories">Categories</a>
+                </li>
+
+                <li>
+                    <a href="index.html#deals">Best Deals</a>
+                </li>
+
+                <li>
+                    <a href="index.html#about">About</a>
+                </li>
+
+            </ul>
+
+        </nav>
+    </header>
+
+
+    <!-- PRODUCT DETAILS -->
+
+    <main class="product-details">
+
+        <!-- PRODUCT IMAGE -->
+
+        <div class="product-details-image">
+
+            <img
+                id="detailImage"
+                src="images/smartphone1.jpg"
+                alt="Product"
+            >
+
+        </div>
+
+
+        <!-- PRODUCT INFORMATION -->
+
+        <div class="product-details-info">
+
+            <div class="rating">
+                ★★★★★
+            </div>
+
+            <h1 id="detailName">
+                Product Name
+            </h1>
+
+            <p id="detailDescription">
+                Product description.
+            </p>
+
+
+            <h3>
+                Key Features
+            </h3>
+
+            <ul class="features">
+
+                <li>⭐ Popular product</li>
+
+                <li>⭐ Highly rated</li>
+
+                <li>⭐ Check the latest price before buying</li>
+
+                <li>⭐ Available from major retailers</li>
+
+            </ul>
+
+
+            <div class="price">
+                See latest price
+            </div>
+
+
+            <!-- AMAZON BUTTON -->
+
+            <a
+                href="#"
+                class="button"
+                id="amazonButton"
+            >
+                Check Price on Amazon
+            </a>
+
+
+            <p class="affiliate-note">
+
+                As an Amazon Associate, GlobalDeals may earn
+                from qualifying purchases.
+
+            </p>
+
+        </div>
+
+    </main>
+
+
+    <!-- BACK BUTTON -->
+
+    <section class="back-section">
+
+        <a
+            href="index.html#deals"
+            class="product-button"
+        >
+            ← Back to Products
+        </a>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            © 2026 GlobalDeals. All rights reserved.
+        </p>
+
+        <p>
+            As an Amazon Associate, we may earn from
+            qualifying purchases.
+        </p>
+
+    </footer>
+
+
+    <!-- PRODUCT INFORMATION SCRIPT -->
+
+    <script>
+
+        // Get product name from URL
+
+        const params =
+            new URLSearchParams(window.location.search);
+
+        const product =
+            params.get("product");
+
+
+        // Product database
+
+        const products = {
+
+            smartphone1: {
+
+                name: "Samsung Galaxy A17 5G",
+
+                image: "images/smartphone1.jpg",
+
+                description:
+                    "A popular 5G smartphone with a modern display and useful everyday features."
+
+            },
+
+
+            smartphone2: {
+
+                name: "Motorola Moto G 2026",
+
+                image: "images/smartphone2.jpg",
+
+                description:
+                    "An affordable smartphone designed for everyday use, entertainment and photography."
+
+            },
+
+
+            smartphone3: {
+
+                name: "TCL 60 XE NXTPAPER 5G",
+
+                image: "images/smartphone3.jpg",
+
+                description:
+                    "A distinctive 5G smartphone featuring TCL's NXTPAPER display technology."
+
+            },
+
+
+            headphones1: {
+
+                name: "JLab JBuds Lux ANC",
+
+                image: "images/headphones1.jpg",
+
+                description:
+                    "Wireless headphones designed for comfortable everyday listening with active noise cancellation."
+
+            },
+
+
+            headphones2: {
+
+                name: "Shokz OpenRun",
+
+                image: "images/headphones2.jpg",
+
+                description:
+                    "Open-ear headphones designed for active lifestyles, workouts and sports."
+
+            },
+
+
+            headphones3: {
+
+                name: "JLab Go Sport+",
+
+                image: "images/headphones3.jpg",
+
+                description:
+                    "Affordable wireless sport headphones for music and everyday activities."
+
+            },
+
+
+            beauty1: {
+
+                name: "Hero Cosmetics Mighty Patch",
+
+                image: "images/beauty1.jpg",
+
+                description:
+                    "A popular skincare patch designed for blemish care and simple skincare routines."
+
+            },
+
+
+            beauty2: {
+
+                name: "COSRX Advanced Snail 96",
+
+                image: "images/beauty2.jpg",
+
+                description:
+                    "A popular skincare essence designed to moisturize and support a smooth-looking complexion."
+
+            },
+
+
+            beauty3: {
+
+                name: "CeraVe Advanced Repair Balm",
+
+                image: "images/beauty3.jpg",
+
+                description:
+                    "A skincare product designed to help moisturize and support dry skin."
+
+            }
+
+        };
+
+
+        // Display selected product
+
+        if (product && products[product]) {
+
+            const selectedProduct =
+                products[product];
+
+
+            document.getElementById(
+                "detailImage"
+            ).src = selectedProduct.image;
+
+
+            document.getElementById(
+                "detailImage"
+            ).alt = selectedProduct.name;
+
+
+            document.getElementById(
+                "detailName"
+            ).textContent = selectedProduct.name;
+
+
+            document.getElementById(
+                "detailDescription"
+            ).textContent =
+                selectedProduct.description;
+
+        }
+
+    </script>
+
+</body>
+
+</html>
